@@ -1,0 +1,25 @@
+{
+  "duration_s": 14,
+  "config": {
+    "rollout": {
+      "v_desire": 6.0,
+      "mass": 18000.0,
+      "Izz": 126693.0,
+      "Lh": 5.3,
+      "vehicle_length": 8.8,
+      "vehicle_width": 2.65,
+      "lane_mode": 0,
+      "lane_y": 0.0,
+      "obstacle_count": 1,
+      "w_distance": 1224.744871391589,
+      "w_lane": 816.4965809277261,
+      "w_hinge": 10000.0
+    },
+    "k": 1.0
+  },
+  "environment": {
+    "geometry": [16.55, -0.3, 4.3, 1.8, 0.0, 0.0],
+    "velocity": [0.0, 0.0],
+    "lane_params": [0.0, 0.0, 0.0, 0.0]
+  }
+}
