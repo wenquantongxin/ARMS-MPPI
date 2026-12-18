@@ -514,7 +514,7 @@ __global__ void per_accept(Device *d) {
         d->result.per_rejected = 1;
 }
 
-// Eqs. (47)–(50). Allocate each module command using measured steering angles.
+// Eqs. (46)–(49). Allocate each module command using measured steering angles.
 __global__ void wheel_prepare(Device *d) {
     d->wheel_count = 0;
     if (!d->accepted || d->result.error)
