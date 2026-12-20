@@ -113,7 +113,7 @@ def reduced_matrices(p: Vehicle, vx: float):
 
 
 def augmented_model(p: Vehicle, vx: float):
-    """Eq. (84). Append the six realized forces and apply exact zero-order-hold discretization."""
+    """Eq. (B2). Append the six realized forces and apply exact zero-order-hold discretization."""
     A, B, C = reduced_matrices(p, vx)
     tau = max(0.59 / max(abs(float(vx)), 0.5), 0.02)
     continuous = np.zeros((20, 20))

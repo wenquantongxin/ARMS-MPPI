@@ -201,7 +201,7 @@ struct Response {
     bool valid;
 };
 
-// Eqs. (37)–(45). The same six lateral-force and yaw-moment inputs drive both maps.
+// Eqs. (33)–(41). The same six lateral-force and yaw-moment inputs drive both maps.
 CTRL_HD Response response(const Array<double, 18> &X, const ArmsRolloutConfig &c) {
     Response out{};
     Array<double, 9> q{}, dq{}, zero{}, mu{};
@@ -247,7 +247,7 @@ struct Basis {
     int rank, nullity, svd_rank, valid;
 };
 
-// Eqs. (59)–(64). Split motion and load-adjustment directions using the gain ratio.
+// Eqs. (54)–(59). Split motion and load-adjustment directions using the gain ratio.
 // MSS-MPPI uses only the singular vectors of the motion response.
 CTRL_HD Basis basis(const Response &raw, const ArmsControllerConfig &c, const double scales[6]) {
     Basis b{};
@@ -373,7 +373,7 @@ struct PerProposal {
     int valid = 0, count = 0;
 };
 
-// Eqs. (66)–(68). Solve the first-step load redistribution in the reserved subspace.
+// Eqs. (61)–(63). Solve the first-step load redistribution in the reserved subspace.
 CTRL_HD PerProposal per_proposal(const Array<double, 18> &X, const double u[9],
                                  const ArmsControllerConfig &c, const Basis &b) {
     PerProposal p;

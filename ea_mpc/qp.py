@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Active-set least squares subject to the command and rate bounds of Eq. (84).
+"""Active-set least squares subject to the command and rate bounds of Eq. (B2).
 
 The working set holds active constraints as equalities. Signed differences
 link variables in a chain, so each unpinned chain gives a null-space direction.
@@ -128,7 +128,7 @@ def _kkt_residual(A, b, x, C, L, U, span, tol=1e-7) -> float:
 
 
 def solve_ls_qp(A, b, lb, ub, G, lo, hi, x0, max_iter=5000, tol=1e-10):
-    """Solve Eq. (83) from a feasible plan with six commands per cycle.
+    """Solve Eq. (B1) from a feasible plan with six commands per cycle.
 
     G is the block first-difference operator. The first six rows are the
     identity so that the caller can offset the first interval by u_{-1}.

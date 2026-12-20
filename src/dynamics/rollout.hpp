@@ -261,7 +261,7 @@ ARMS_ROLLOUT_HD double min_eig_sym_jacobi(const Array<Array<double, 4>, 4> &G) {
     return min_val;
 }
 
-// Eqs. (4)–(5) and (7)–(12). Hitch coincidence, constraint Jacobian and its time derivative.
+// Eqs. (4)–(5) and (7)–(11). Hitch coincidence, constraint Jacobian and its time derivative.
 ARMS_ROLLOUT_HD void constraints(const Array<double, 9> &q, const Array<double, 9> &dq, double Lh,
                                  Array<double, 4> &Phi, Array<Array<double, 9>, 4> &Phi_q,
                                  Array<Array<double, 9>, 4> &dotPhi_q) {
@@ -366,7 +366,7 @@ struct ContinuousResult {
     double min_eig_G = nan();
 };
 
-// Eqs. (13)–(20). Solve the four constraint reactions, then recover accelerations.
+// Eqs. (12)–(17). Solve the four constraint reactions, then recover accelerations.
 ARMS_ROLLOUT_HD ContinuousResult continuous_dynamics(const Array<double, 18> &X,
                                                      const Array<double, 9> &U,
                                                      const FusedRolloutConfig &cfg) {
@@ -557,7 +557,7 @@ struct StepResult {
     int failure_code = 3; // dynamics
 };
 
-// Eqs. (32)–(36). Project position and velocity to the articulation constraints.
+// Eqs. (28)–(32). Project position and velocity to the articulation constraints.
 ARMS_ROLLOUT_HD StepResult discrete_step(const Array<double, 18> &X_now, const Array<double, 9> &U_now,
                                          const FusedRolloutConfig &cfg) {
     StepResult result;
@@ -610,7 +610,7 @@ ARMS_ROLLOUT_HD Array<double, 2> body_velocity(double theta, double dx, double d
     return {c * dx - s * dy, s * dx + c * dy};
 }
 
-// Eqs. (24)–(26). Longitudinal PI feedback with conditional integration.
+// Eqs. (21)–(22). Longitudinal PI feedback with conditional integration.
 ARMS_ROLLOUT_HD Pair<double, double> pi_speed(double v, double v_desire, double dt, double integral_prev,
                                               const FusedRolloutConfig &cfg) {
     const double e = v_desire - v;
@@ -625,7 +625,7 @@ ARMS_ROLLOUT_HD Pair<double, double> pi_speed(double v, double v_desire, double 
     return {Fx_limited, integral_candidate};
 }
 
-// Eqs. (28)–(31). Rotate the forces of each module into the world frame.
+// Eqs. (24)–(27). Rotate the forces of each module into the world frame.
 ARMS_ROLLOUT_HD void body_to_world_control(const Array<double, 9> &U_body, const Array<double, 18> &X,
                                            Array<double, 9> &U_world) {
     for (int car = 0; car < 3; ++car) {
@@ -647,7 +647,7 @@ struct ControlDiag {
     double combined_eta = 0.0;
 };
 
-// Eqs. (50) and (69). Check the resultant force and yaw moment limits.
+// Eqs. (46) and (49). Check the resultant force and yaw moment limits.
 ARMS_ROLLOUT_HD ControlDiag control_diag(const Array<double, 9> &U_body, const FusedRolloutConfig &cfg) {
     ControlDiag out;
     out.valid = all_finite(U_body.data(), kConfigRows);
@@ -893,7 +893,7 @@ ARMS_ROLLOUT_HD void reject(Sample &s, int code, int j) {
     s.failure_code = code;
     s.failure_step = j;
 }
-// Eqs. (21)–(23). Propagate the speed reference from the leading module through both joints.
+// Eqs. (18)–(20). Propagate the speed reference from the leading module through both joints.
 ARMS_ROLLOUT_HD bool prepare_control(const FusedRolloutConfig &c, const ArmsRolloutInput &in,
                                      const ArmsRolloutOutput &out, int sample, int j, Sample &s) {
     if (!all_finite(s.X.data(), 18)) {
@@ -941,7 +941,7 @@ ARMS_ROLLOUT_HD void account_step(const FusedRolloutConfig &c, int j, Sample &s,
     s.d[RCOND] = std::min(s.d[RCOND], r.rcond_G);
     s.d[MIN_EIG] = std::min(s.d[MIN_EIG], r.min_eig_G);
     s.d[LAMBDA] = std::max(s.d[LAMBDA], r.lambda_abs);
-    // Eq. (71). Direct ARF penalty, enabled only for the penalty baseline.
+    // Eq. (64). Direct ARF penalty, enabled only for the penalty baseline.
     if (c.w_lambda_phys != 0.)
         s.d[J_LAMBDA] += c.w_lambda_phys * r.lambda_sq / (c.lambda_phys_ref_N * c.lambda_phys_ref_N);
     if (!r.valid) {
@@ -961,7 +961,7 @@ ARMS_ROLLOUT_HD void advance(const FusedRolloutConfig &c, const ArmsRolloutInput
     account_step(c, j, s, r);
 }
 
-// Eq. (51). Translate each obstacle in world coordinates to the prediction time.
+// Eq. (47). Translate each obstacle in world coordinates to the prediction time.
 ARMS_ROLLOUT_HD Pair<bool, double> obstacle_pair(const FusedRolloutConfig &c, const ArmsRolloutInput &in,
                                                  const Sample &s, int j, int obs, int car) {
     const double t = c.t0 + (j + 1) * c.dt;
@@ -984,7 +984,7 @@ ARMS_ROLLOUT_HD void add_obstacle(Sample &s, const FusedRolloutConfig &c, Pair<b
     s.d[J_DISTANCE] += std::exp(-c.alpha_d * p.second) * c.w_distance;
 }
 
-// Eqs. (52), (56), (72). The normalized deviation from the nominal sequence
+// Eqs. (48), (49) and (65). The normalized deviation from the nominal sequence
 // also has a small common regularizer w_delta in all five implementations.
 ARMS_ROLLOUT_HD void node_cost(const FusedRolloutConfig &c, const ArmsRolloutInput &in, Sample &s, int j,
                                int sample) {

@@ -5,7 +5,7 @@
 
 namespace arms {
 namespace wheel_core {
-// Eq. (49) constrains both axles to their reachable steering intervals.
+// Eq. (45) constrains both axles to their reachable steering intervals.
 ARMS_FIXED_HD inline bool steering_bounds(double limit, double rate, double dt, const double *previous,
                                           Angles &lo, Angles &hi) {
     if (!fixed_steer::finite(limit) || limit < 0 || !fixed_steer::finite(rate) || rate <= 0 ||
@@ -48,7 +48,7 @@ ARMS_FIXED_HD inline bool initial_delta(const ArmsFixedSteerInput &in, double li
     out = {{clamp(z[4], -limit, limit), clamp(z[5], -limit, limit)}};
     return true;
 }
-// When Eq. (49) has no exact solution, minimize the scaled force and moment errors.
+// When Eq. (45) has no exact solution, minimize the scaled force and moment errors.
 ARMS_FIXED_HD inline int best_effort(ArmsFixedSteerInput in, const double *scale,
                                      ArmsFixedSteerOutput &out) {
     out = {};
@@ -105,7 +105,7 @@ ARMS_FIXED_HD inline bool engineering(const Candidate &c, double ftol, double mt
     return ::fabs(c.value.residual[0]) <= ftol && ::fabs(c.value.residual[1]) <= ftol &&
            ::fabs(c.value.residual[2]) <= mtol && c.value.max_eta <= 1 + 1e-8;
 }
-// Eq. (46) sums tire forces and moments in the module frame.
+// Eq. (42) sums tire forces and moments in the module frame.
 template <class Output>
 ARMS_FIXED_HD inline void assemble(const Candidate *c, ArmsFixedSteerInput in, Output &out) {
     if (c) {

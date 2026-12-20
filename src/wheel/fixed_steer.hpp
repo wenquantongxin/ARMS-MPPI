@@ -65,7 +65,7 @@ struct SteerMap {
     double steer[4]{};
 };
 
-// Eqs. (46)–(48) give an affine map from drive torques to generalized force at fixed steering.
+// Eqs. (42)–(44) give an affine map from drive torques to generalized force at fixed steering.
 ARMS_FIXED_HD inline SteerMap build_steer_map(const ArmsFixedSteerInput &in) {
     SteerMap map;
     const double vx = in.kinematics[0];
@@ -368,7 +368,7 @@ ARMS_FIXED_HD inline bool valid_input(const ArmsFixedSteerInput &in) {
 } // namespace fixed_steer
 
 // For a full-rank 3-by-4 map, search its one-dimensional null space for
-// the minimum peak tire utilization while maintaining Eq. (49) exactly.
+// the minimum peak tire utilization while maintaining Eq. (45) exactly.
 ARMS_FIXED_HD inline void evaluate_fixed_steer_exact(const ArmsFixedSteerInput &in,
                                                      ArmsFixedSteerOutput &out) {
     using namespace fixed_steer;

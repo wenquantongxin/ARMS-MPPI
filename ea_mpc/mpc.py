@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""EA-MPC least-squares problem, Appendix B, Eqs. (83) and (84)."""
+"""EA-MPC least-squares problem, Appendix B, Eqs. (B1) and (B2)."""
 
 import numpy as np
 
@@ -49,7 +49,7 @@ class PredictiveController:
             for j in range(k):
                 gamma[block, 6 * j : 6 * (j + 1)] = powers[k - 1 - j] @ Bd
 
-        # Eq. (83) applies the joint penalty to the realized forces at the next step.
+        # Eq. (B1) applies the joint penalty to the realized forces at the next step.
         output = np.kron(np.eye(N), C)
         self.pose = output @ phi
         self.tracking = np.kron(np.eye(N), np.diag(np.sqrt([1e9, 1e9, 1e9, 1e10])))

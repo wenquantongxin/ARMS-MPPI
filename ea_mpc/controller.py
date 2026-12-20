@@ -22,7 +22,7 @@ def body_states(state: np.ndarray) -> np.ndarray:
 
 
 def measured_forces(vehicle: Vehicle, delta, torque, lateral):
-    """Initial realized forces in Eq. (84), reconstructed in each module frame."""
+    """Initial realized forces in Eq. (B2), reconstructed in each module frame."""
     result = np.zeros(6)
     xy = np.asarray(vehicle.wheel_xy)
     for i in range(3):

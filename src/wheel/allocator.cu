@@ -196,7 +196,7 @@ __global__ void merge_tiles(ModuleWork *modules, const int *module_count, bool e
     } else
         m.effort_seeds = m.top.count < 8 ? m.top.count : 8;
 }
-// One warp per seed. Lane zero advances SLSQP while the other lanes evaluate Eq. (49).
+// One warp per seed. Lane zero advances SLSQP while the other lanes evaluate Eq. (45).
 __global__ void refine_exact(ModuleWork *modules, const int *module_count) {
     __shared__ wheel_sqp::Workspace workspace;
     int id = blockIdx.y, seed = blockIdx.x, lane = threadIdx.x;

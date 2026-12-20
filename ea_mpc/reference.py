@@ -154,7 +154,7 @@ def _chords(points, stations, lh):
 
 
 def tracking_preview(path, poses, lh, velocity_world, Ts, N):
-    """Position and heading targets for Eq. (83) in the current cycle frame."""
+    """Position and heading targets for Eq. (B1) in the current cycle frame."""
     s0 = path.project(poses[0, 0], poses[0, 1])
     tangent = path.point(s0)[2]
     speed = max(0.0, float(velocity_world @ np.array([np.cos(tangent), np.sin(tangent)])))

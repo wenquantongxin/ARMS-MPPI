@@ -71,7 +71,7 @@ __global__ void begin_cycle(Device *d, const ArmsControllerInput *input) {
     d->result.per_nullity = d->per.nullity;
 }
 
-// Eqs. (54), (55) and (65). Each sample and prediction step has its own Philox stream.
+// Eqs. (50), (51) and (60). Each sample and prediction step has its own Philox stream.
 __global__ void sample_kernel(Device *d) {
     if (!running(*d))
         return;
@@ -147,7 +147,7 @@ __device__ double ess_value(Device &d, double lambda, double *sh) {
     return total > 0 && squares > 0 ? total * total / squares : 0.;
 }
 
-// Eq. (57). Choose the temperature for the target effective sample size.
+// Eq. (52). Choose the temperature for the target effective sample size.
 __global__ void weights_kernel(Device *d) {
     if (!running(*d))
         return;
@@ -282,7 +282,7 @@ __global__ void weights_kernel(Device *d) {
     }
 }
 
-// Eq. (58). Weighted force sequence and PI integrals for the next cycle.
+// Eq. (53). Weighted force sequence and PI integrals for the next cycle.
 __global__ void weighted_control(Device *d) {
     if (!running(*d) || !d->weight_valid)
         return;
@@ -360,7 +360,7 @@ __global__ void propagate_kernel(Device *d, bool per) {
         propagate(*d, d->weighted, 1, 0, d->trial_poses, d->result.weighted);
 }
 
-// Eqs. (69)–(70). Check nodes and interpolated poses before accepting the update or PER.
+// Eq. (49). Check nodes and interpolated poses before accepting the update or PER.
 __global__ void collision_kernel(Device *d, bool per) {
     if (!validation_enabled(*d, per))
         return;
@@ -514,7 +514,7 @@ __global__ void per_accept(Device *d) {
         d->result.per_rejected = 1;
 }
 
-// Eqs. (46)–(49). Allocate each module command using measured steering angles.
+// Eqs. (42)–(45). Allocate each module command using measured steering angles.
 __global__ void wheel_prepare(Device *d) {
     d->wheel_count = 0;
     if (!d->accepted || d->result.error)

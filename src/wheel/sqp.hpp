@@ -99,7 +99,7 @@ ARMS_FIXED_HD inline void evaluate_wheel(Workspace &w, const ArmsFixedSteerInput
     w.eta_delta[i] = 2 * y * (fyprime / w.limit);
     w.eta_q[i] = 2 * q;
 }
-// Eq. (49) has three generalized force equalities and four friction inequalities.
+// Eq. (45) has three generalized force equalities and four friction inequalities.
 ARMS_FIXED_HD inline void value_row(Workspace &w, const ArmsFixedSteerInput &in, int row) {
     if (row < 3) {
         double total = 0;
